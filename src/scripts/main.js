@@ -112,6 +112,22 @@ function filterProjects(category) {
     });
 }
 
+function updateChipCounts() {
+    const cards = document.querySelectorAll('.project-card-item');
+    const counts = { all: cards.length };
+    cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        if (cat) counts[cat] = (counts[cat] || 0) + 1;
+    });
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+        const filter = chip.getAttribute('data-filter');
+        const countSpan = chip.querySelector('.chip-count');
+        if (countSpan && counts[filter] !== undefined) {
+            countSpan.textContent = counts[filter];
+        }
+    });
+}
+
 // -------------------------------------------------------------
 // 2. CONFIGURAÇÃO DA URL DE RETORNO DO FORMSPREE (_next)
 // -------------------------------------------------------------
@@ -122,9 +138,10 @@ if (nextField) {
 }
 
 // -------------------------------------------------------------
-// 3. VERIFICAÇÃO DO PARÂMETRO ?success=true AO CARREGAR
+// 3. VERIFICAÇÃO DE PARÂMETROS E INICIALIZAÇÃO AO CARREGAR
 // -------------------------------------------------------------
 window.addEventListener('DOMContentLoaded', () => {
+    updateChipCounts();
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('success') === 'true') {
         openModal();

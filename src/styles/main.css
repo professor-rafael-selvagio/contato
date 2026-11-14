@@ -1200,6 +1200,14 @@ textarea.form-input-control {
     background: linear-gradient(135deg, #130a24 0%, #581c87 60%, #7e22ce 100%);
 }
 
+.theme-ollama {
+    background: linear-gradient(135deg, #06151f 0%, #047857 50%, #0d9488 100%);
+}
+
+.theme-workshop {
+    background: linear-gradient(135deg, #091728 0%, #1d4ed8 55%, #3b82f6 100%);
+}
+
 .banner-left-content {
     position: relative;
     z-index: 2;
