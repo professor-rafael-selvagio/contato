@@ -96,11 +96,11 @@ A interface adota uma estética tecnológica refinada (*dark mode* industrial de
 
 ### 5. Catálogo de Softwares & Projetos Desenvolvidos
 Filtro dinâmico por categorias com contadores em tempo real e animação de escala e opacidade:
-- **Todos os Projetos (8)**
+- **Todos os Projetos (9)**
 - **Marketing Digital (2)**
 - **Cursos (1)**
 - **Educação Infantil (1)**
-- **Ferramentas Docentes (4)**
+- **Ferramentas Docentes (5)**
 
 #### Softwares listados:
 1. **Simulador de Campanha de Marketing:** Simulador com IA para testar estratégias, orçamentos e conversões.
@@ -111,6 +111,7 @@ Filtro dinâmico por categorias com contadores em tempo real e animação de esc
 6. **Kahoot! AI Creator (Extensão Chrome):** Extensão para automatização de criação de quizzes e jogos com a API Google Gemini.
 7. **Plataforma Ollama Rodando Local:** Sistema didático full-stack para interação com modelos locais de IA via Ollama (React, TypeScript, Node.js, Express, Docker e PostgreSQL).
 8. **Landing Page para o Workshop do SENAI 2026:** Portal oficial de vitrine e apresentação dos projetos de conclusão dos formandos do SENAI São Carlos, com QR Codes dinâmicos, telemetria e integração com Google Sheets.
+9. **ML Lite - Treinamento de Modelos de IA:** Aplicação interativa educacional para aprendizado e experimentação prática de Machine Learning (Regressão, Classificação e Clustering) 100% no navegador com PyScript e scikit-learn.
 
 ---
 

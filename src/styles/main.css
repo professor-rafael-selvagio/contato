@@ -1208,6 +1208,10 @@ textarea.form-input-control {
     background: linear-gradient(135deg, #091728 0%, #1d4ed8 55%, #3b82f6 100%);
 }
 
+.theme-ml {
+    background: linear-gradient(135deg, #05192d 0%, #0284c7 55%, #06b6d4 100%);
+}
+
 .banner-left-content {
     position: relative;
     z-index: 2;
