@@ -96,11 +96,11 @@ A interface adota uma estética tecnológica refinada (*dark mode* industrial de
 
 ### 5. Catálogo de Softwares & Projetos Desenvolvidos
 Filtro dinâmico por categorias com contadores em tempo real e animação de escala e opacidade:
-- **Todos os Projetos (11)**
+- **Todos os Projetos (12)**
 - **Marketing Digital (2)**
 - **Cursos (1)**
 - **Educação Infantil (1)**
-- **Ferramentas Docentes (7)**
+- **Ferramentas Docentes (8)**
 
 #### Softwares listados:
 1. **Simulador de Campanha de Marketing:** Simulador com IA para testar estratégias, orçamentos e conversões.
@@ -114,6 +114,7 @@ Filtro dinâmico por categorias com contadores em tempo real e animação de esc
 9. **ML Lite - Treinamento de Modelos de IA:** Aplicação interativa educacional para aprendizado e experimentação prática de Machine Learning (Regressão, Classificação e Clustering) 100% no navegador com PyScript e scikit-learn.
 10. **OpenRouter AI para Excel:** Suplemento moderno para Microsoft Excel (Office.js) conectado ao OpenRouter para leitura, escrita, formatação e geração de gráficos com modelos de IA diretamente no painel lateral.
 11. **Excel MCP Server para Mac (Antigravity):** Plugin MCP para Google Antigravity voltado à automação completa de planilhas Excel (`.xlsx`) no macOS, combinando 47 ferramentas MCP com edição ao vivo via AppleScript.
+12. **PDF Studio — Ferramentas PDF no Navegador:** Suíte minimalista 100% client-side com 13 ferramentas para manipular arquivos PDF diretamente no navegador sem envio de arquivos para servidores externos.
 
 ---
 
