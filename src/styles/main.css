@@ -1224,6 +1224,10 @@ textarea.form-input-control {
     background: linear-gradient(135deg, #1f080b 0%, #b91c1c 55%, #ef4444 100%);
 }
 
+.theme-winmac {
+    background: linear-gradient(135deg, #07192f 0%, #0369a1 50%, #38bdf8 100%);
+}
+
 .banner-left-content {
     position: relative;
     z-index: 2;

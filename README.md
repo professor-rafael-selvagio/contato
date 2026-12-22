@@ -96,11 +96,11 @@ A interface adota uma estética tecnológica refinada (*dark mode* industrial de
 
 ### 5. Catálogo de Softwares & Projetos Desenvolvidos
 Filtro dinâmico por categorias com contadores em tempo real e animação de escala e opacidade:
-- **Todos os Projetos (12)**
+- **Todos os Projetos (13)**
 - **Marketing Digital (2)**
 - **Cursos (1)**
 - **Educação Infantil (1)**
-- **Ferramentas Docentes (8)**
+- **Ferramentas Docentes (9)**
 
 #### Softwares listados:
 1. **Simulador de Campanha de Marketing:** Simulador com IA para testar estratégias, orçamentos e conversões.
@@ -115,6 +115,7 @@ Filtro dinâmico por categorias com contadores em tempo real e animação de esc
 10. **OpenRouter AI para Excel:** Suplemento moderno para Microsoft Excel (Office.js) conectado ao OpenRouter para leitura, escrita, formatação e geração de gráficos com modelos de IA diretamente no painel lateral.
 11. **Excel MCP Server para Mac (Antigravity):** Plugin MCP para Google Antigravity voltado à automação completa de planilhas Excel (`.xlsx`) no macOS, combinando 47 ferramentas MCP com edição ao vivo via AppleScript.
 12. **PDF Studio — Ferramentas PDF no Navegador:** Suíte minimalista 100% client-side com 13 ferramentas para manipular arquivos PDF diretamente no navegador sem envio de arquivos para servidores externos.
+13. **WinMac VM — Windows 11 e Linux no Mac:** Aplicativo nativo em Swift e SwiftUI para macOS (Apple Silicon) para criar e executar máquinas virtuais Windows 11 e Linux ARM64 com aceleração HVF/QEMU, WebDAV embutido e snapshots QCOW2.
 
 ---
 
