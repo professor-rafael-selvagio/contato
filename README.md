@@ -15,7 +15,7 @@
   </a>
   <img src="https://img.shields.io/badge/Status-Online-10b981?style=for-the-badge&logo=statuspage&logoColor=white" alt="Status Online">
   <img src="https://img.shields.io/badge/Stack-HTML5%20%7C%20CSS3%20%7C%20JavaScript-0284c7?style=for-the-badge&logo=javascript&logoColor=white" alt="Stack">
-  <img src="https://img.shields.io/badge/Integração-Formspree-fbbf24?style=for-the-badge&logo=mailgun&logoColor=06090e" alt="Formspree">
+  <img src="https://img.shields.io/badge/Integração-Google%20Apps%20Script-fbbf24?style=for-the-badge&logo=googlesheets&logoColor=06090e" alt="Google Apps Script">
 </p>
 
 ---
@@ -83,8 +83,8 @@ A interface adota uma estética tecnológica refinada (*dark mode* industrial de
   - **E-mail SENAI:** `rafael.selvagio@docente.senai.br`
 
 ### 3. Formulário de Mensagem Direta
-- **Integração com Formspree:** Envio dinâmico para `https://formspree.io/f/xzdqbboa`.
-- **Suporte Híbrido:** Submissão via **AJAX (Fetch API)** com indicador de carregamento (*spinner*) e fallback transparente para submissão nativa.
+- **Integração Serverless com Google Apps Script:** Envio gratuito e direto para **Google Sheets** + notificação instantânea no **Gmail** (`google-apps-script-contato.js`), com filtro anti-spam (*honeypot*) e confirmação automática ao visitante.
+- **Suporte Resiliente:** Submissão assíncrona via **Fetch API** com indicador de carregamento (*spinner*) e contingência automática.
 - **Validação em Tempo Real:** Feedback visual completo com mensagens de orientação contextual para cada campo (Nome, E-mail e Mensagem).
 - **Estados Visuais Suportados:** `Normal`, `Hover`, `Focus`, `Valid`, `Error`, `Loading` e `Disabled`.
 
@@ -135,7 +135,7 @@ Filtro dinâmico por categorias com contadores em tempo real e animação de esc
   - Filtragem de categorias sem dependências externas.
   - Submissão assíncrona via `fetch()`.
   - Gerenciamento de eventos de teclado e validação regex de formulário.
-- **Formspree:** Serviço de backend para roteamento de mensagens do formulário direto para a caixa de entrada.
+- **Google Apps Script (Google Sheets + Gmail):** Backend serverless 100% gratuito para registro de contatos em planilha e envio imediato de notificações por e-mail.
 
 ---
 

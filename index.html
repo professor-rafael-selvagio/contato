@@ -81,11 +81,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <!-- Estilos Estruturados (Design Tokens & Layout com Cache Busting) -->
-    <link rel="stylesheet" href="src/styles/tokens.css?v=2.8">
-    <link rel="stylesheet" href="src/styles/main.css?v=2.8">
+    <link rel="stylesheet" href="src/styles/tokens.css?v=2.9">
+    <link rel="stylesheet" href="src/styles/main.css?v=2.9">
 
     <!-- Scripts Modulares com Cache Busting -->
-    <script defer src="src/scripts/main.js?v=2.8"></script>
+    <script defer src="src/scripts/main.js?v=2.9"></script>
 </head>
 <body>
 
@@ -261,10 +261,9 @@
                     </p>
                 </div>
 
-                <form action="https://formspree.io/f/xzdqbboa" method="POST" id="contact-form" class="contact-form" novalidate>
-                    <!-- Campo Dinâmico Formspree para Redirecionamento -->
-                    <input type="hidden" name="_next" id="next-field">
-                    <input type="hidden" name="_subject" value="Novo contato recebido pelo site">
+                <form action="#" method="POST" id="contact-form" class="contact-form" novalidate>
+                    <!-- Honeypot Anti-Spam (invisível para usuários reais) -->
+                    <input type="text" name="website" id="website-honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" aria-hidden="true">
 
                     <!-- Campo Nome -->
                     <div class="form-field-group" id="group-name">
@@ -312,7 +311,7 @@
                                 class="form-input-control" 
                                 type="email" 
                                 id="email" 
-                                name="_replyto" 
+                                name="email" 
                                 placeholder="seu.email@exemplo.com" 
                                 required 
                                 autocomplete="email"

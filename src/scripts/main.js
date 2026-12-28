@@ -1,8 +1,12 @@
 /**
  * Prof. Esp. Rafael de Sena Selvagio — Script Principal
  * Funcionalidades: Alternância de Tema Claro/Escuro, Filtragem de projetos,
- * Envio AJAX com Formspree, Validação em tempo real e Feedback Modal.
+ * Envio Serverless com Google Apps Script (Google Sheets + Gmail), Validação em tempo real e Feedback Modal.
  */
+
+// URL do Web App implantado no Google Apps Script (cole aqui sua URL terminada em /exec)
+const CONTACT_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbylVSDrQKWvSyRUNafkA5ZOGFLUdq2O3mPoTLjwgqzscVcEpwegRkDPddsVjmnYC6js/exec";
+const FALLBACK_CONTACT_EMAIL = "professor.rafael.selvagio@gmail.com";
 
 // -------------------------------------------------------------
 // 0. GERENCIAMENTO DE TEMA (CLARO / ESCURO)
@@ -129,16 +133,7 @@ function updateChipCounts() {
 }
 
 // -------------------------------------------------------------
-// 2. CONFIGURAÇÃO DA URL DE RETORNO DO FORMSPREE (_next)
-// -------------------------------------------------------------
-const currentUrl = window.location.href.split('?')[0]; 
-const nextField = document.getElementById('next-field');
-if (nextField) {
-    nextField.value = currentUrl + '?success=true';
-}
-
-// -------------------------------------------------------------
-// 3. VERIFICAÇÃO DE PARÂMETROS E INICIALIZAÇÃO AO CARREGAR
+// 2. INICIALIZAÇÃO DE CONTADORES E PARÂMETROS AO CARREGAR
 // -------------------------------------------------------------
 window.addEventListener('DOMContentLoaded', () => {
     updateChipCounts();
@@ -260,31 +255,69 @@ if (contactForm && submitBtn) {
         submitBtn.classList.add('is-loading');
         submitBtn.disabled = true;
 
-        const formData = new FormData(contactForm);
+        const payload = {
+            name: nameInput.value.trim(),
+            email: emailInput.value.trim(),
+            message: messageInput.value.trim(),
+            website: (document.getElementById('website-honeypot') || {}).value || '',
+            origin: window.location.href
+        };
+
+        // Fallback seguro via cliente de e-mail caso a URL do Google Apps Script ainda não esteja preenchida
+        if (!CONTACT_WEBHOOK_URL) {
+            const subject = encodeURIComponent(`Contato pelo Portfólio — ${payload.name}`);
+            const body = encodeURIComponent(`Nome: ${payload.name}\nE-mail: ${payload.email}\n\nMensagem:\n${payload.message}`);
+            window.location.href = `mailto:${FALLBACK_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+            submitBtn.classList.remove('is-loading');
+            submitBtn.disabled = false;
+            return;
+        }
 
         try {
-            const response = await fetch(contactForm.action, {
+            const response = await fetch(CONTACT_WEBHOOK_URL, {
                 method: 'POST',
-                body: formData,
                 headers: {
-                    'Accept': 'application/json'
-                }
+                    'Content-Type': 'text/plain;charset=utf-8'
+                },
+                body: JSON.stringify(payload)
             });
 
-            if (response.ok) {
-                // Limpa formulário e classes de validação
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const result = await response.json();
+            if (result.status && result.status !== 'success') {
+                throw new Error(result.message || 'Falha ao registrar mensagem.');
+            }
+
+            // Limpa formulário e classes de validação
+            contactForm.reset();
+            groupName.classList.remove('is-valid');
+            groupEmail.classList.remove('is-valid');
+            groupMessage.classList.remove('is-valid');
+            openModal();
+        } catch (err) {
+            // Tentativa de contingência no-cors (para navegadores com política estrita de redirecionamento Google)
+            try {
+                await fetch(CONTACT_WEBHOOK_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: JSON.stringify(payload)
+                });
                 contactForm.reset();
                 groupName.classList.remove('is-valid');
                 groupEmail.classList.remove('is-valid');
                 groupMessage.classList.remove('is-valid');
                 openModal();
-            } else {
-                // Fallback para envio padrão caso o endpoint retorne restrição
-                contactForm.submit();
+            } catch (fallbackErr) {
+                const subject = encodeURIComponent(`Contato pelo Portfólio — ${payload.name}`);
+                const body = encodeURIComponent(`Nome: ${payload.name}\nE-mail: ${payload.email}\n\nMensagem:\n${payload.message}`);
+                window.location.href = `mailto:${FALLBACK_CONTACT_EMAIL}?subject=${subject}&body=${body}`;
             }
-        } catch (err) {
-            // Se o fetch falhar (ex: rede offline), submete de forma tradicional
-            contactForm.submit();
         } finally {
             submitBtn.classList.remove('is-loading');
             submitBtn.disabled = false;
