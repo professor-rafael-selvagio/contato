@@ -97,10 +97,13 @@ A interface adota uma estética tecnológica refinada (*dark mode* industrial de
 ### 5. Catálogo de Softwares & Projetos Desenvolvidos
 Filtro dinâmico por categorias com contadores em tempo real e animação de escala e opacidade:
 - **Todos os Projetos (14)**
+- **macOS & Utilitários (4)**
+- **Inteligência Artificial (3)**
+- **Portais & Eventos (1)**
+- **Ferramentas Docentes (2)**
 - **Marketing Digital (2)**
 - **Cursos (1)**
 - **Educação Infantil (1)**
-- **Ferramentas Docentes (10)**
 
 #### Softwares listados:
 1. **Simulador de Campanha de Marketing:** Simulador com IA para testar estratégias, orçamentos e conversões.
