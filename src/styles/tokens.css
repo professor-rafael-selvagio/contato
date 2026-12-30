@@ -1,145 +1,146 @@
 /* =========================================================
-   DESIGN TOKENS & VARIÁVEIS DO SISTEMA
-   Identidade: Tema Escuro (Padrão) & Tema Claro
+   DESIGN TOKENS — padrão Apple Human Interface Guidelines
+   Cores semânticas, escala tipográfica, espaçamento em
+   múltiplos de 4/8, raios contínuos e movimento padrão.
+   Uma única cor de destaque (accent), usada só em ações.
    ========================================================= */
-:root,
-:root[data-theme="dark"],
-[data-theme="dark"] {
-    color-scheme: dark;
 
-    /* Cores Principais da Identidade */
-    --c-green: #10b981;
-    --c-green-bright: #00f5a0;
-    --c-green-hover: #059669;
-    --c-green-glow: rgba(16, 185, 129, 0.25);
-    --c-green-subtle: rgba(16, 185, 129, 0.10);
-    --c-green-border: rgba(16, 185, 129, 0.35);
+:root {
+    /* Tipografia (SF Pro no ecossistema Apple; Inter/system nos demais) */
+    --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
-    --c-yellow: #fbbf24;
-    --c-yellow-bright: #f59e0b;
-    --c-yellow-glow: rgba(251, 191, 36, 0.25);
-    --c-yellow-subtle: rgba(251, 191, 36, 0.10);
-    --c-yellow-border: rgba(251, 191, 36, 0.35);
+    /* Escala de espaçamento (4/8) */
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 20px;
+    --s-6: 24px;
+    --s-8: 32px;
+    --s-10: 40px;
+    --s-12: 48px;
+    --s-16: 64px;
 
-    --c-blue: #0284c7;
-    --c-blue-bright: #38bdf8;
-    --c-blue-glow: rgba(56, 189, 248, 0.22);
-    --c-blue-subtle: rgba(56, 189, 248, 0.08);
-    --c-blue-border: rgba(56, 189, 248, 0.30);
-
-    /* Superfícies e Fundos Tecnológicos */
-    --c-bg: #06090e;
-    --c-bg-subtle: #090e15;
-    --c-surface: #0c121a;
-    --c-surface-elevated: #111a24;
-    --c-surface-card: rgba(13, 20, 29, 0.78);
-    --c-surface-card-hover: rgba(18, 27, 39, 0.90);
-    --c-surface-input: rgba(10, 16, 24, 0.85);
-    --c-surface-input-hover: rgba(14, 23, 34, 0.95);
-    --c-topbar-bg: rgba(6, 9, 14, 0.85);
-
-    /* Tipografia e Cores de Texto */
-    --c-text: #f3f6f9;
-    --c-text-muted: #94a3b8;
-    --c-text-faint: #64748b;
-    --c-on-accent: #02120b;
-
-    /* Bordas de Precisão (1px) */
-    --c-border: rgba(148, 163, 184, 0.14);
-    --c-border-strong: rgba(148, 163, 184, 0.25);
-    --c-border-glow: rgba(16, 185, 129, 0.45);
-
-    /* Grid & Efeitos Visuais */
-    --c-grid-line: rgba(148, 163, 184, 0.035);
-    --c-glow-green-opacity: 0.28;
-    --c-glow-blue-opacity: 0.18;
-    --c-glow-yellow-opacity: 0.12;
-    --c-card-highlight: rgba(255, 255, 255, 0.12);
-    --c-backdrop-bg: rgba(4, 7, 12, 0.78);
-    --c-chip-bg: rgba(148, 163, 184, 0.12);
-
-    /* Fontes */
-    --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
-
-    /* Espaçamentos e Geometria */
+    /* Raios contínuos */
     --r-sm: 8px;
     --r-md: 12px;
-    --r-lg: 18px;
-    --r-xl: 24px;
+    --r-lg: 20px;
+    --r-xl: 28px;
     --r-pill: 9999px;
 
-    /* Sombras e Profundidade */
-    --shadow-subtle: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
-    --shadow-card: 0 20px 45px -10px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--c-border);
-    --shadow-card-hover: 0 25px 55px -10px rgba(0, 0, 0, 0.75), 0 0 25px var(--c-green-glow);
-    --shadow-modal: 0 25px 60px rgba(0, 0, 0, 0.8);
+    /* Movimento */
+    --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+    --dur-fast: 120ms;
+    --dur-base: 220ms;
+    --dur-slow: 340ms;
 
-    /* Animações e Transições */
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --t-fast: 160ms;
-    --t-base: 240ms;
-    --t-slow: 350ms;
+    /* Layout */
+    --content-max: 1120px;
+    --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
+    --topbar-h: 52px;
+
+    color-scheme: light dark;
 }
 
-:root[data-theme="light"],
-[data-theme="light"] {
-    color-scheme: light;
+/* ---------- Tema escuro (padrão) ---------- */
+:root,
+:root[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-2: #2c2c2e;
+    --fill: rgba(120, 120, 128, 0.24);
+    --fill-hover: rgba(120, 120, 128, 0.32);
 
-    /* Cores Principais da Identidade (Contraste ajustado para legibilidade e elegância) */
-    --c-green: #059669;
-    --c-green-bright: #047857;
-    --c-green-hover: #065f46;
-    --c-green-glow: rgba(5, 150, 105, 0.20);
-    --c-green-subtle: rgba(5, 150, 105, 0.10);
-    --c-green-border: rgba(5, 150, 105, 0.35);
+    --label: rgba(255, 255, 255, 0.92);
+    --label-2: rgba(235, 235, 245, 0.62);
+    --label-3: rgba(235, 235, 245, 0.30);
+    --separator: rgba(84, 84, 88, 0.65);
 
-    --c-yellow: #d97706;
-    --c-yellow-bright: #b45309;
-    --c-yellow-glow: rgba(217, 119, 6, 0.18);
-    --c-yellow-subtle: rgba(245, 158, 11, 0.12);
-    --c-yellow-border: rgba(217, 119, 6, 0.35);
+    --accent: #30d158;
+    --accent-hover: #4ae070;
+    --accent-tint: rgba(48, 209, 88, 0.16);
+    --on-accent: #000000;
+    --ring: rgba(48, 209, 88, 0.55);
 
-    --c-blue: #0284c7;
-    --c-blue-bright: #0369a1;
-    --c-blue-glow: rgba(2, 132, 199, 0.18);
-    --c-blue-subtle: rgba(2, 132, 199, 0.08);
-    --c-blue-border: rgba(2, 132, 199, 0.30);
+    --danger: #ff6961;
+    --material: rgba(0, 0, 0, 0.72);
+    --material-solid: #0b0b0c;
+    --backdrop: rgba(0, 0, 0, 0.55);
 
-    /* Superfícies e Fundos Tecnológicos Claros */
-    --c-bg: #f8fafc;
-    --c-bg-subtle: #f1f5f9;
-    --c-surface: #ffffff;
-    --c-surface-elevated: #ffffff;
-    --c-surface-card: rgba(255, 255, 255, 0.92);
-    --c-surface-card-hover: #ffffff;
-    --c-surface-input: #ffffff;
-    --c-surface-input-hover: #f8fafc;
-    --c-topbar-bg: rgba(248, 250, 252, 0.88);
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --shadow-sheet: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
 
-    /* Tipografia e Cores de Texto */
-    --c-text: #0f172a;
-    --c-text-muted: #475569;
-    --c-text-faint: #64748b;
-    --c-on-accent: #ffffff;
+/* ---------- Tema claro ---------- */
+:root[data-theme="light"] {
+    --bg: #f2f2f7;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --fill: rgba(120, 120, 128, 0.12);
+    --fill-hover: rgba(120, 120, 128, 0.20);
 
-    /* Bordas de Precisão */
-    --c-border: rgba(148, 163, 184, 0.35);
-    --c-border-strong: rgba(100, 116, 139, 0.45);
-    --c-border-glow: rgba(5, 150, 105, 0.40);
+    --label: #000000;
+    --label-2: rgba(60, 60, 67, 0.78);
+    --label-3: rgba(60, 60, 67, 0.30);
+    --separator: rgba(60, 60, 67, 0.29);
 
-    /* Grid & Efeitos Visuais */
-    --c-grid-line: rgba(100, 116, 139, 0.08);
-    --c-glow-green-opacity: 0.14;
-    --c-glow-blue-opacity: 0.10;
-    --c-glow-yellow-opacity: 0.08;
-    --c-card-highlight: rgba(255, 255, 255, 0.85);
-    --c-backdrop-bg: rgba(15, 23, 42, 0.60);
-    --c-chip-bg: rgba(148, 163, 184, 0.18);
+    --accent: #1f7a35;
+    --accent-hover: #186029;
+    --accent-tint: rgba(31, 122, 53, 0.12);
+    --on-accent: #ffffff;
+    --ring: rgba(31, 122, 53, 0.45);
 
-    /* Sombras e Profundidade para Fundo Claro */
-    --shadow-subtle: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
-    --shadow-card: 0 16px 36px -8px rgba(15, 23, 42, 0.08), 0 0 0 1px var(--c-border);
-    --shadow-card-hover: 0 20px 42px -8px rgba(15, 23, 42, 0.14), 0 0 20px var(--c-green-glow);
-    --shadow-modal: 0 25px 60px rgba(15, 23, 42, 0.25);
+    --danger: #c9190b;
+    --material: rgba(242, 242, 247, 0.72);
+    --material-solid: #f2f2f7;
+    --backdrop: rgba(0, 0, 0, 0.35);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.08), 0 14px 32px rgba(0, 0, 0, 0.10);
+    --shadow-sheet: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* Sem JavaScript: respeita o sistema operacional */
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme]) {
+        --bg: #f2f2f7;
+        --surface: #ffffff;
+        --surface-2: #ffffff;
+        --fill: rgba(120, 120, 128, 0.12);
+        --fill-hover: rgba(120, 120, 128, 0.20);
+        --label: #000000;
+        --label-2: rgba(60, 60, 67, 0.78);
+        --label-3: rgba(60, 60, 67, 0.30);
+        --separator: rgba(60, 60, 67, 0.29);
+        --accent: #1f7a35;
+        --accent-hover: #186029;
+        --accent-tint: rgba(31, 122, 53, 0.12);
+        --on-accent: #ffffff;
+        --ring: rgba(31, 122, 53, 0.45);
+        --danger: #c9190b;
+        --material: rgba(242, 242, 247, 0.72);
+        --material-solid: #f2f2f7;
+        --backdrop: rgba(0, 0, 0, 0.35);
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
+        --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.08), 0 14px 32px rgba(0, 0, 0, 0.10);
+        --shadow-sheet: 0 20px 60px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/* Aumentar contraste (Ajustes de Acessibilidade) */
+@media (prefers-contrast: more) {
+    :root,
+    :root[data-theme="dark"] {
+        --label-2: rgba(255, 255, 255, 0.86);
+        --separator: rgba(255, 255, 255, 0.5);
+    }
+
+    :root[data-theme="light"] {
+        --label-2: rgba(0, 0, 0, 0.86);
+        --separator: rgba(0, 0, 0, 0.5);
+    }
 }

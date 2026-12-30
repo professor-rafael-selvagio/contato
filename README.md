@@ -1,7 +1,7 @@
 # Prof. Esp. Rafael de Sena Selvagio — Portfólio, Contato & Softwares
 
 <p align="center">
-  <img src="assets/images/Rafael.jpeg" alt="Prof. Esp. Rafael de Sena Selvagio" width="120" style="border-radius: 50%; border: 3px solid #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);">
+  <img src="assets/images/Rafael-480.jpg" alt="Prof. Esp. Rafael de Sena Selvagio" width="120" style="border-radius: 50%;">
 </p>
 
 <p align="center">
@@ -51,16 +51,14 @@ contato/
 
 ---
 
-## 🎨 Identidade Visual & Design System
+## 🎨 Identidade Visual & Design System (Apple HIG)
 
-A interface adota uma estética tecnológica refinada (*dark mode* industrial de precisão), inspirada nos padrões do catálogo interativo do [XR LAB](https://luctrevisan.github.io/portfolio/?f=ar), combinando superfícies escuras com um trio de cores estruturadas:
+A interface segue as diretrizes do **Apple Human Interface Guidelines (HIG)**, priorizando clareza, hierarquia tipográfica, materiais translúcidos discretos e acessibilidade:
 
-- **🟢 Verde (`#10b981` / `#00f5a0`):** Cor de destaque principal. Representa inovação, sustentabilidade, tecnologia e estado ativo (*beacon de status*, botões de ação e anéis de foco).
-- **🟡 Amarelo (`#fbbf24` / `#f59e0b`):** Elementos estratégicos de atenção e chamadas de destaque (*badges de resposta rápida*, advertências e avisos de obrigatoriedade).
-- **🔵 Azul (`#0284c7` / `#38bdf8`):** Transmite estabilidade, confiabilidade técnica e profissionalismo (subtítulos, tags de marketing e detalhes complementares).
-- **⬛ Fundo Tecnológico (`#06090e`):** Fundo escuro com malha quadriculada de precisão (*tech grid*) e halos de iluminação ambiente suaves (*ambient glows*).
-- **📐 Tipografia:** Combinação de **Manrope** (legibilidade e elegância para títulos e corpo) com **JetBrains Mono** (detalhes técnicos, tags e contadores).
-- **⚡ Ícones Vetoriais SVG:** Ícones inline de alta precisão com suporte a `currentColor`, dispensando bibliotecas pesadas e garantindo carregamento instantâneo e offline.
+- **🟢 Cor de destaque única (`#30d158` no escuro / `#1f7a35` no claro):** reservada exclusivamente para ações interativas e anéis de foco.
+- **🌓 Tema Automático, Claro e Escuro:** respeita `prefers-color-scheme` por padrão e oferece alternância de 3 estados na barra superior, com superfícies elevadas no modo escuro (`#000000` → `#1c1c1e` → `#2c2c2e`) e agrupamentos claros no modo claro (`#f2f2f7` → `#ffffff`).
+- **📐 Tipografia nativa (SF Pro / System UI):** escala baseada nos *Text Styles* da Apple (`clamp()`, corpo de 17 px, mínimo de 12 px), sem carregamento de fontes externas.
+- **♿ Acessibilidade e Performance:** alvos de toque ≥ 44 × 44 px, contraste WCAG AA, suporte a `prefers-reduced-motion`, `prefers-reduced-transparency` e `prefers-contrast`, navegação por teclado (`roving tabindex` nos filtros e *focus trap* no modal) e fotos otimizadas sem metadados EXIF.
 
 ---
 
